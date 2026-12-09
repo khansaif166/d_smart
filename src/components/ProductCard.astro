@@ -1,0 +1,30 @@
+---
+import Slider from "./Slider.astro";
+import WaIcon from "./WaIcon.astro";
+import { waLink } from "../data/store";
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+  eager?: boolean;
+}
+const { product: p, eager } = Astro.props;
+const url = `/products/${p.slug}`;
+---
+
+<article class="card reveal" data-category={p.category} data-search={`${p.name} ${p.short} ${p.category}`.toLowerCase()}>
+  <a href={url} class="card__media" aria-label={`View details for ${p.name}`}>
+    <Slider product={p} eager={eager} />
+  </a>
+  <div class="card__body">
+    <span class="card__cat">{p.category}</span>
+    <h3 class="card__name"><a href={url}>{p.name}</a></h3>
+    <p class="card__desc">{p.short}</p>
+    <div class="card__foot">
+      <a href={url} class="card__link">View details <span aria-hidden="true">→</span></a>
+      <a class="card__wa" href={waLink(p.name)} target="_blank" rel="noopener" aria-label={`Ask current price for ${p.name} on WhatsApp`}>
+        <WaIcon /><span>Ask Price</span>
+      </a>
+    </div>
+  </div>
+</article>

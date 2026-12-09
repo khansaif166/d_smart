@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import { STORE, CATEGORIES, categorySlug, waLink } from "../data/store";
+import logo from "../assets/brand/logo.jpg";
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Image src={logo} alt={`${STORE.name} logo`} class="footer__logo" height={96} />
+      <span class="footer__name">{STORE.legalName}</span>
+      <span class="footer__tag">{STORE.tagline}</span>
+    </div>
+    <nav class="footer__col" aria-label="Categories">
+      <h3>Categories</h3>
+      {CATEGORIES.map((c) => <a href={`/category/${categorySlug(c)}`}>{c}</a>)}
+    </nav>
+    <nav class="footer__col" aria-label="Footer">
+      <h3>Quick Links</h3>
+      <a href="/">Home</a>
+      <a href="/#products">All Products</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+  <p class="footer__bottom">© {new Date().getFullYear()} {STORE.legalName}, Vapi. All rights reserved.</p>
+</footer>

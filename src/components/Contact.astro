@@ -1,0 +1,31 @@
+---
+import WaButton from "./WaButton.astro";
+import { STORE, fullAddress } from "../data/store";
+
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
+const fmt = (n: string) => n.replace(/(\d{5})(\d{5})/, "$1 $2");
+---
+
+<section class="cta" id="contact">
+  <div class="container cta__inner reveal">
+    <h2>Looking for today's best price?</h2>
+    <p>Our prices are updated regularly. Message us on WhatsApp for the latest price and availability.</p>
+    <WaButton class="btn btn--accent btn--lg" />
+    <address class="contact">
+      <div class="contact__item">
+        <span class="contact__label">Call Us</span>
+        <span class="contact__value contact__phones">
+          {STORE.phones.map((n) => <a href={`tel:+91${n}`}>+91 {fmt(n)}</a>)}
+        </span>
+      </div>
+      <a class="contact__item" href={`mailto:${STORE.email}`}>
+        <span class="contact__label">Email</span>
+        <span class="contact__value">{STORE.email}</span>
+      </a>
+      <a class="contact__item" href={mapUrl} target="_blank" rel="noopener">
+        <span class="contact__label">Visit Us</span>
+        <span class="contact__value">{fullAddress()}</span>
+      </a>
+    </address>
+  </div>
+</section>

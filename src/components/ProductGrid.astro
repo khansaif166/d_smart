@@ -1,0 +1,27 @@
+---
+import ProductCard from "./ProductCard.astro";
+import type { Product } from "../data/products";
+
+interface Props {
+  products: Product[];
+  scroll?: boolean;
+  id?: string;
+}
+const { products, scroll = false, id } = Astro.props;
+---
+
+{
+  scroll ? (
+    <div class="rail">
+      <button type="button" class="rail__btn rail__btn--prev" aria-label="Scroll left">‹</button>
+      <div class="grid grid--scroll" id={id}>
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+      <button type="button" class="rail__btn rail__btn--next" aria-label="Scroll right">›</button>
+    </div>
+  ) : (
+    <div class="grid" id={id}>
+      {products.map((p) => <ProductCard product={p} />)}
+    </div>
+  )
+}

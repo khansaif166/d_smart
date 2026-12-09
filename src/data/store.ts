@@ -1,0 +1,52 @@
+/* ============================================================
+   D-SMART — STORE SETTINGS
+   Change these values to update the whole site.
+   (The website address is set in astro.config.mjs → `site`.)
+   ============================================================ */
+export const STORE = {
+  name: "D-SMART",
+  legalName: "D Smart Traders",
+  tagline: "Premium Dry Fruits, Dates & Foods",
+  description:
+    "D-SMART (D Smart Traders), Vapi — premium dates, dry fruits, pure honey, olive oil, tea, frozen chicken snacks and Islamic products. Ask today's price on WhatsApp.",
+
+  // WhatsApp number with country code, digits only
+  whatsappNumber: "919824195735",
+  whatsappDisplay: "+91 98241 95735",
+
+  phones: ["9824195735", "9723735492"],
+  email: "dsmartvapi@gmail.com",
+  address: {
+    street: "Flat No 001, Gr Floor, Fatima Manzil, Near Sameer Palace, Godal Nagar",
+    city: "Vapi",
+    district: "Valsad",
+    state: "Gujarat",
+    pincode: "396191",
+    country: "IN",
+  },
+};
+
+export const fullAddress = (a = STORE.address) =>
+  `${a.street}, ${a.city}, District ${a.district}, ${a.state} – ${a.pincode}`;
+
+/* Categories (shown as filter buttons in this order) */
+export const CATEGORIES = [
+  "Dates",
+  "Dry Fruits",
+  "Dry Fruit Sweets",
+  "Honey & Oil",
+  "Tea",
+  "Frozen Foods",
+  "Islamic Products",
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export const categorySlug = (c: string) => c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-");
+
+/* WhatsApp link with a pre-filled message */
+export function waLink(productName?: string) {
+  const msg = productName
+    ? `Hello ${STORE.name}, I would like to know the current price of "${productName}". Please also share the available options.`
+    : `Hello ${STORE.name}, I would like to know the current prices of your products.`;
+  return `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}

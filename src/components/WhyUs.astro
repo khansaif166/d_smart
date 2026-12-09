@@ -1,0 +1,32 @@
+---
+const items = [
+  { icon: "★", title: "Premium Selection", text: "Carefully selected products with quality in mind." },
+  { icon: "❋", title: "Fresh & Hygienic", text: "Handled and packed with care for freshness." },
+  { icon: "✓", title: "Trusted Quality", text: "Consistent quality you can rely on, every time." },
+  { icon: "✆", title: "Easy Ordering", text: "Ask for the latest price and order directly on WhatsApp." },
+];
+---
+
+<section class="section section--tint" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+    <p class="eyebrow">Why D-SMART</p>
+    <h2 class="section-title">Quality you can trust.</h2>
+    <p class="section-lead">
+      At D-SMART (D Smart Traders, Vapi) we bring together carefully selected dates, dry fruits, natural products and
+      everyday favourites — with a focus on quality, freshness and honest service.
+    </p>
+    </div>
+    <div class="why">
+      {
+        items.map((i) => (
+          <div class="why__card reveal">
+            <span class="why__icon" aria-hidden="true">{i.icon}</span>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

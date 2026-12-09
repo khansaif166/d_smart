@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductGrid from "../../components/ProductGrid.astro";
+import { products } from "../../data/products";
+import { CATEGORIES, categorySlug, STORE } from "../../data/store";
+import { breadcrumbSchema } from "../../data/schema";
+
+export function getStaticPaths() {
+  return CATEGORIES.filter((c) => products.some((p) => p.category === c)).map((category) => ({
+    params: { slug: categorySlug(category) },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const list = products.filter((p) => p.category === category);
+const others = CATEGORIES.filter((c) => c !== category && products.some((p) => p.category === c));
+---
+
+<Base
+  title={`${category} in Vapi`}
+  description={`Shop ${category.toLowerCase()} from ${STORE.legalName}, Vapi: ${list.map((p) => p.name).join(", ")}. Ask today's price on WhatsApp.`}
+  schema={breadcrumbSchema(Astro.site!, [
+    { name: "Home", path: "/" },
+    { name: category, path: `/category/${categorySlug(category)}` },
+  ])}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span> <span aria-current="page">{category}</span>
+      </nav>
+      <h1 class="section-title">{category}</h1>
+      <div class="pills" aria-label="Other categories">
+        <a href="/#products" class="pill">All</a>
+        {others.map((c) => <a href={`/category/${categorySlug(c)}`} class="pill">{c}</a>)}
+      </div>
+      <p class="result-count">{list.length} product{list.length === 1 ? "" : "s"}</p>
+      <ProductGrid products={list} />
+    </div>
+  </section>
+</Base>

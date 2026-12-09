@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { Product } from "../data/products";
+import { productImage } from "../data/images";
+
+interface Props {
+  product: Product;
+  /** Load immediately (for images at the top of the page) */
+  eager?: boolean;
+  sizes?: string;
+}
+const { product: p, eager = false, sizes = "(max-width: 760px) 50vw, 280px" } = Astro.props;
+const multi = p.images.length > 1;
+---
+
+<div class="slider" data-index="0">
+  {p.badge && <span class="badge">{p.badge}</span>}
+  <div class="slider__track">
+    {
+      p.images.map((file, i) => (
+        <Image
+          src={productImage(file)}
+          alt={i === 0 ? p.name : `${p.name} — photo ${i + 1}`}
+          widths={[320, 480, 720, 960]}
+          sizes={sizes}
+          loading={eager && i === 0 ? "eager" : "lazy"}
+        />
+      ))
+    }
+  </div>
+  {
+    multi && (
+      <>
+        <button type="button" class="slider__arrow slider__arrow--prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="slider__arrow slider__arrow--next" aria-label="Next photo">›</button>
+        <div class="slider__dots">{p.images.map((_, i) => <span class:list={{ "is-active": i === 0 }} />)}</div>
+      </>
+    )
+  }
+</div>
