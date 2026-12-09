@@ -147,7 +147,7 @@ const logoUrl = new URL((await getImage({ src: logo, format: "png", width: 512 }
     const stickyH = getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0;
     const gap = headerH() + stickyH + 12;
     if (grid.getBoundingClientRect().top < gap) {
-      scrollTo({ top: grid.getBoundingClientRect().top + scrollY - gap - 40, behavior: "smooth" });
+      window.scrollTo({ top: grid.getBoundingClientRect().top + scrollY - gap - 40, behavior: "smooth" });
     }
   }
 
