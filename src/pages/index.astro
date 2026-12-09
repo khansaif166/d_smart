@@ -137,12 +137,25 @@ const logoUrl = new URL((await getImage({ src: logo, format: "png", width: 512 }
       // Slide the tapped button to the middle of the row
       pillRow.scrollTo({ left: p.offsetLeft - (pillRow.clientWidth - p.offsetWidth) / 2, behavior: "smooth" });
       apply();
-      // If you were further down the list, go back to the top of the results
-      if (toolbar.getBoundingClientRect().top < 0 || window.scrollY > toolbar.offsetTop + 200) {
-        toolbar.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      scrollToResults();
     }),
   );
+  // If you were further down the list, go back to the first result
+  const grid = document.querySelector<HTMLElement>("#all-products")!;
+  const headerH = () => document.querySelector<HTMLElement>(".navbar")!.offsetHeight;
+  function scrollToResults() {
+    const stickyH = getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0;
+    const gap = headerH() + stickyH + 12;
+    if (grid.getBoundingClientRect().top < gap) {
+      scrollTo({ top: grid.getBoundingClientRect().top + scrollY - gap - 40, behavior: "smooth" });
+    }
+  }
+
+  // Phones: the filter bar sticks under the header; add a shadow once it's stuck
+  addEventListener("scroll", () => {
+    toolbar.classList.toggle("is-stuck", toolbar.getBoundingClientRect().top <= headerH() + 1 && grid.getBoundingClientRect().bottom > headerH() + 120);
+  }, { passive: true });
+
   search.addEventListener("input", apply);
   // Close the keyboard when the visitor presses Search/Enter
   search.addEventListener("keydown", (e) => e.key === "Enter" && search.blur());
