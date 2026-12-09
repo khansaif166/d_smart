@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import WaButton from "./WaButton.astro";
+import PolicyBar from "./PolicyBar.astro";
 import { STORE } from "../data/store";
 import logo from "../assets/brand/logo.jpg";
 
@@ -13,6 +14,7 @@ const links = [
 ---
 
 <header class="navbar">
+  <PolicyBar />
   <div class="navbar__inner">
     <a href="/" class="brand" aria-label={`${STORE.name} home`}>
       <Image src={logo} alt={`${STORE.name} logo`} class="brand__logo" height={88} loading="eager" />

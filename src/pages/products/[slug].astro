@@ -4,7 +4,8 @@ import Slider from "../../components/Slider.astro";
 import WaButton from "../../components/WaButton.astro";
 import ProductGrid from "../../components/ProductGrid.astro";
 import { products, type Product } from "../../data/products";
-import { STORE, categorySlug } from "../../data/store";
+import { STORE, POLICY, categorySlug } from "../../data/store";
+import ShieldIcon from "../../components/ShieldIcon.astro";
 import { productImage } from "../../data/images";
 import { breadcrumbSchema } from "../../data/schema";
 import { getImage } from "astro:assets";
@@ -63,6 +64,14 @@ const schema = [
           )}
           <div class="price-note">Current price available on WhatsApp</div>
           <WaButton product={p.name} class="btn btn--wa btn--lg btn--full" />
+          <button type="button" class="policy-note" data-policy-open>
+            <span class="policy-note__icon"><ShieldIcon /></span>
+            <span class="policy-note__text">
+              <strong>Easy return promise</strong>
+              <span>{POLICY.short} <u>Read policy</u></span>
+            </span>
+            <span class="policy-note__arrow" aria-hidden="true">›</span>
+          </button>
         </div>
       </div>
     </div>

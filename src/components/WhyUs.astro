@@ -2,7 +2,7 @@
 const items = [
   { icon: "★", title: "Premium Selection", text: "Carefully selected products with quality in mind." },
   { icon: "❋", title: "Fresh & Hygienic", text: "Handled and packed with care for freshness." },
-  { icon: "✓", title: "Trusted Quality", text: "Consistent quality you can rely on, every time." },
+  { icon: "↺", title: "Easy Returns", text: "Pasand na aaye? Khula packet bhi wapis — D-Smart Policy.", href: "/policy" },
   { icon: "✆", title: "Easy Ordering", text: "Ask for the latest price and order directly on WhatsApp." },
 ];
 ---
@@ -24,6 +24,7 @@ const items = [
             <span class="why__icon" aria-hidden="true">{i.icon}</span>
             <h3>{i.title}</h3>
             <p>{i.text}</p>
+            {i.href && <a class="why__link" href={i.href}>Read our policy →</a>}
           </div>
         ))
       }

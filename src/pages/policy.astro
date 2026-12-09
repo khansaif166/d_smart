@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import ShieldIcon from "../components/ShieldIcon.astro";
+import WaButton from "../components/WaButton.astro";
+import { STORE, POLICY } from "../data/store";
+import { breadcrumbSchema } from "../data/schema";
+---
+
+<Base
+  title="Return Policy — Khula packet bhi wapis"
+  description={`${POLICY.title}: ${POLICY.english} ${STORE.legalName}, Vapi.`}
+  schema={breadcrumbSchema(Astro.site!, [
+    { name: "Home", path: "/" },
+    { name: "Return Policy", path: "/policy" },
+  ])}
+>
+  <section class="section policy-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>›</span> <span aria-current="page">Return Policy</span>
+      </nav>
+
+      <article class="policy-card reveal">
+        <div class="policy__badge"><ShieldIcon /></div>
+        <p class="policy__kicker">Our promise to you</p>
+        <h1 class="policy__title">{POLICY.title}</h1>
+        <div class="policy__text">
+          {POLICY.lines.map((l) => <p>{l}</p>)}
+        </div>
+        <p class="policy__english">{POLICY.english}</p>
+
+        <h2 class="policy-page__sub">How to return a product</h2>
+        <ol class="policy-steps">
+          <li><strong>Message us on WhatsApp</strong> with the product name and what didn't suit you.</li>
+          <li><strong>We'll arrange the return</strong> with you — opened packets are taken back too.</li>
+        </ol>
+
+        <WaButton
+          label="Start a return on WhatsApp"
+          message={`Hello ${STORE.name}, I would like to return a product as per the D-Smart Policy. Product: `}
+          class="btn btn--wa btn--lg"
+        />
+        <p class="policy-page__shop"><a href="/#products">← Back to products</a></p>
+      </article>
+    </div>
+  </section>
+</Base>

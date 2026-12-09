@@ -1,0 +1,35 @@
+---
+import ShieldIcon from "./ShieldIcon.astro";
+import { POLICY } from "../data/store";
+
+// The message group is repeated so the scrolling loop is seamless
+const items = [
+  { strong: POLICY.title, text: POLICY.short },
+  { strong: "Easy returns", text: "even on opened packets" },
+  { strong: "Don't worry", text: "khula packet bhi wapis le liya jayega" },
+];
+---
+
+<div class="policy-bar">
+  <button type="button" class="policy-bar__btn" data-policy-open aria-label={`${POLICY.title}: ${POLICY.short} Tap to read`}>
+    <span class="policy-bar__track" aria-hidden="true">
+      {
+        [0, 1].map(() => (
+          <span class="policy-bar__group">
+            {items.map((it) => (
+              <span class="policy-bar__item">
+                <ShieldIcon />
+                <strong>{it.strong}</strong>
+                <span>{it.text}</span>
+                <span class="policy-bar__dot">✦</span>
+              </span>
+            ))}
+            <span class="policy-bar__item policy-bar__cta">
+              Read policy →<span class="policy-bar__dot">✦</span>
+            </span>
+          </span>
+        ))
+      }
+    </span>
+  </button>
+</div>

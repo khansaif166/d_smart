@@ -17,6 +17,8 @@ export interface Product {
   highlights: string[];
   featured?: boolean;
   badge?: string;
+  /** "contain" shows the whole photo instead of filling the square (good for tall packets) */
+  fit?: "contain";
 }
 
 export const products: Product[] = [
@@ -272,6 +274,22 @@ export const products: Product[] = [
       "Strong taste",
       "Perfect for chai"
     ]
+  },
+  {
+    slug: "premium-basmati-rice",
+    name: "Premium Basmati Rice",
+    category: "Rice & Grains",
+    images: ["premium-basmati-rice.jpg"],
+    short: "Long-grain Indian basmati — Nano Premium.",
+    description: "Nano Premium Indian Basmati Rice with long, slender grains that cook up fluffy and separate with a lovely aroma. Easy to cook and perfect for biryani, pulao and everyday meals.",
+    highlights: [
+      "Long-grain Indian basmati",
+      "Fluffy, aromatic & easy to cook",
+      "Perfect for biryani & pulao"
+    ],
+    featured: true,
+    badge: "New",
+    fit: "contain"
   },
   {
     slug: "chicken-nuggets",

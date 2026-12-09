@@ -1,0 +1,21 @@
+---
+import ShieldIcon from "./ShieldIcon.astro";
+import WaIcon from "./WaIcon.astro";
+import { POLICY, waLink } from "../data/store";
+---
+
+<dialog class="policy" id="policy-dialog" aria-labelledby="policy-title" tabindex="-1">
+  <button type="button" class="policy__close" data-policy-close aria-label="Close">✕</button>
+  <div class="policy__badge"><ShieldIcon /></div>
+  <p class="policy__kicker">Our promise to you</p>
+  <h2 id="policy-title" class="policy__title">{POLICY.title}</h2>
+  <div class="policy__text">
+    {POLICY.lines.map((l) => <p>{l}</p>)}
+  </div>
+  <p class="policy__english">{POLICY.english}</p>
+  <div class="policy__actions">
+    <button type="button" class="btn btn--dark btn--full" data-policy-close>Got it, thanks</button>
+    <a class="btn btn--line btn--full" href={waLink()} target="_blank" rel="noopener"><WaIcon />Questions? Ask on WhatsApp</a>
+  </div>
+  <a href="/policy" class="policy__more">Read full policy</a>
+</dialog>

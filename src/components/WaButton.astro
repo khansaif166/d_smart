@@ -1,16 +1,18 @@
 ---
 import WaIcon from "./WaIcon.astro";
-import { waLink } from "../data/store";
+import { waLink, waMessage } from "../data/store";
 
 interface Props {
   product?: string;
+  /** Custom pre-filled message (instead of the price enquiry) */
+  message?: string;
   label?: string;
   class?: string;
 }
-const { product, label = "Ask Price on WhatsApp", class: className = "btn btn--wa" } = Astro.props;
+const { product, message, label = "Ask Price on WhatsApp", class: className = "btn btn--wa" } = Astro.props;
 ---
 
-<a class={className} href={waLink(product)} target="_blank" rel="noopener"
+<a class={className} href={message ? waMessage(message) : waLink(product)} target="_blank" rel="noopener"
   aria-label={product ? `Ask current price for ${product} on WhatsApp` : undefined}>
   <WaIcon />{label}
 </a>

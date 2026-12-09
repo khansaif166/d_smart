@@ -36,6 +36,7 @@ export const CATEGORIES = [
   "Dry Fruit Sweets",
   "Honey & Oil",
   "Tea",
+  "Rice & Grains",
   "Frozen Foods",
   "Islamic Products",
 ] as const;
@@ -50,3 +51,22 @@ export function waLink(productName?: string) {
     : `Hello ${STORE.name}, I would like to know the current prices of your products.`;
   return `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 }
+
+/* WhatsApp link with any custom message */
+export const waMessage = (text: string) => `https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+/* D-Smart return policy — shown in the scrolling top bar, the first-visit popup,
+   on every product page and on /policy */
+export const POLICY = {
+  title: "D-Smart Policy",
+  // Short line for the top bar and product pages
+  short: "Pasand na aaye? Khula packet bhi wapis.",
+  // The policy in the owner's words (Hinglish)
+  lines: [
+    "Ho sakta hai kisi cheez ko humne behtar samjha ho aur woh aapko pasand na aaye.",
+    "Don't worry — khula packet bhi wapis le liya jayega.",
+  ],
+  // English version
+  english:
+    "If something we chose for you doesn't suit you, don't worry — we will take it back, even if the packet has been opened.",
+};
