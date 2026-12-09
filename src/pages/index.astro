@@ -89,8 +89,14 @@ const logoUrl = new URL((await getImage({ src: logo, format: "png", width: 512 }
       </div>
 
       <p class="result-count" id="count">{products.length} products</p>
-      <ProductGrid products={products} id="all-products" />
-      <p class="empty" id="empty" hidden>No products found. Try a different search or category.</p>
+      <div class="results">
+        <ProductGrid products={products} id="all-products" />
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title">No products found</p>
+          <p>Try a different word or category — or ask us on WhatsApp, we may still have it.</p>
+          <button type="button" class="btn btn--line btn--sm" id="clear-search">Clear search</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -107,25 +113,31 @@ const logoUrl = new URL((await getImage({ src: logo, format: "png", width: 512 }
   const search = document.querySelector<HTMLInputElement>("#search")!;
   let cat = "All";
 
-  function apply() {
+  function apply({ fromTyping = false } = {}) {
     const q = search.value.trim().toLowerCase();
     let shown = 0;
+    let delay = 0;
     for (const c of cards) {
       const ok = (cat === "All" || c.dataset.category === cat) && (!q || c.dataset.search!.includes(q));
+      const wasHidden = c.hidden;
       c.hidden = !ok;
-      c.classList.remove("card--enter");
-      if (ok) {
-        // Products fade in one after another
-        c.classList.add("is-visible");
-        c.style.animationDelay = `${Math.min(shown, 8) * 40}ms`;
+      if (!ok) continue;
+      c.classList.add("is-visible");
+      // Only cards that just appeared fade in (cards already on screen stay still while typing)
+      if (wasHidden || !fromTyping) {
+        c.classList.remove("card--enter");
+        c.style.animationDelay = `${Math.min(delay++, 8) * 40}ms`;
         void c.offsetWidth; // restart the animation
         c.classList.add("card--enter");
-        shown++;
       }
+      shown++;
     }
-    document.querySelector("#count")!.textContent = `${shown} product${shown === 1 ? "" : "s"}`;
+    document.querySelector("#count")!.textContent = q
+      ? `${shown} result${shown === 1 ? "" : "s"} for “${search.value.trim()}”`
+      : `${shown} product${shown === 1 ? "" : "s"}`;
     document.querySelector<HTMLElement>("#empty")!.hidden = shown > 0;
   }
+
 
   pills.forEach((p) =>
     p.addEventListener("click", () => {
@@ -143,20 +155,37 @@ const logoUrl = new URL((await getImage({ src: logo, format: "png", width: 512 }
   // If you were further down the list, go back to the first result
   const grid = document.querySelector<HTMLElement>("#all-products")!;
   const headerH = () => document.querySelector<HTMLElement>(".navbar")!.offsetHeight;
-  function scrollToResults() {
-    const stickyH = getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0;
-    const gap = headerH() + stickyH + 12;
-    if (grid.getBoundingClientRect().top < gap) {
-      window.scrollTo({ top: grid.getBoundingClientRect().top + scrollY - gap - 40, behavior: "smooth" });
+  function scrollToResults(instant = false) {
+    const behavior = instant ? "instant" : "smooth";
+    const top = headerH() + 12;
+    if (getComputedStyle(toolbar).position === "sticky") {
+      // Phones: search bar is pinned, so bring the first results up right under it
+      const gap = top + toolbar.offsetHeight;
+      if (grid.getBoundingClientRect().top < gap) {
+        window.scrollTo({ top: grid.getBoundingClientRect().top + scrollY - gap - 40, behavior });
+      }
+    } else if (toolbar.getBoundingClientRect().top < top) {
+      // Desktop: bring the search bar itself back into view, results follow below it
+      window.scrollTo({ top: toolbar.getBoundingClientRect().top + scrollY - top, behavior });
     }
   }
+
 
   // Phones: the filter bar sticks under the header; add a shadow once it's stuck
   addEventListener("scroll", () => {
     toolbar.classList.toggle("is-stuck", toolbar.getBoundingClientRect().top <= headerH() + 1 && grid.getBoundingClientRect().bottom > headerH() + 120);
   }, { passive: true });
 
-  search.addEventListener("input", apply);
+  // Typing: keep the search box and the first results on screen while the list shrinks
+  search.addEventListener("input", () => {
+    apply({ fromTyping: true });
+    scrollToResults(true);
+  });
+  document.querySelector("#clear-search")!.addEventListener("click", () => {
+    search.value = "";
+    apply();
+    search.focus({ preventScroll: true });
+  });
   // Close the keyboard when the visitor presses Search/Enter
   search.addEventListener("keydown", (e) => e.key === "Enter" && search.blur());
 </script>

@@ -322,7 +322,16 @@ html:has(.policy[open]) { overflow: hidden; }
 .pill:hover { border-color: var(--primary); color: var(--primary); }
 .pill.is-active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary) 70%, transparent); }
 .result-count { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
-.empty { text-align: center; color: var(--muted); padding: 48px 0; }
+/* results area keeps a steady height so the page doesn't jump while searching */
+.results { min-height: min(70vh, 640px); }
+.empty {
+  text-align: center; color: var(--muted); padding: 40px 20px;
+  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.empty[hidden] { display: none; }
+.empty p { margin: 0 0 6px; }
+.empty__title { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--primary-dark); }
+.empty .btn { margin-top: 12px; }
 
 /* ---------- Grid ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 24px; }
