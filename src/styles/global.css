@@ -437,9 +437,11 @@ address.contact { font-style: normal; }
 
   .section { padding: 60px 0; }
   .section-head { margin-bottom: 24px; }
-  .toolbar { flex-direction: column; align-items: stretch; }
-  .search { max-width: none; flex-basis: auto; }
-  .pills { margin: -4px -16px; padding: 4px 16px; }
+  .toolbar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
+  .search { max-width: none; flex: 0 0 auto; width: 100%; }
+  /* Category buttons: one swipeable row that runs edge to edge, first button lined up with the content */
+  .pills { margin: -4px -16px; padding: 4px 16px; scroll-padding-inline: 16px; }
+  .pill { padding: 8px 16px; font-size: .86rem; }
 
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grid--scroll { grid-auto-columns: 62%; gap: 12px; margin: -8px -16px -24px; padding: 8px 16px 24px; scroll-padding: 0 16px; }

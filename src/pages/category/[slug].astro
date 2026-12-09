@@ -14,16 +14,32 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const list = products.filter((p) => p.category === category);
+// Keep under ~160 characters so Google shows it in full
+const names = list.slice(0, 3).map((p) => p.name).join(", ") + (list.length > 3 ? " and more" : "");
+const description = `Shop ${category.toLowerCase()} at ${STORE.legalName}, Vapi: ${names}. Ask today's price on WhatsApp.`;
 const others = CATEGORIES.filter((c) => c !== category && products.some((p) => p.category === c));
 ---
 
 <Base
   title={`${category} in Vapi`}
-  description={`Shop ${category.toLowerCase()} from ${STORE.legalName}, Vapi: ${list.map((p) => p.name).join(", ")}. Ask today's price on WhatsApp.`}
-  schema={breadcrumbSchema(Astro.site!, [
-    { name: "Home", path: "/" },
-    { name: category, path: `/category/${categorySlug(category)}` },
-  ])}
+  description={description}
+  schema={[
+    breadcrumbSchema(Astro.site!, [
+      { name: "Home", path: "/" },
+      { name: category, path: `/category/${categorySlug(category)}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${category} — ${STORE.name}`,
+      itemListElement: list.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.name,
+        url: new URL(`/products/${p.slug}`, Astro.site).href,
+      })),
+    },
+  ]}
 >
   <section class="section">
     <div class="container">

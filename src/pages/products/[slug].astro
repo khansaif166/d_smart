@@ -29,8 +29,7 @@ const schema = [
     description: p.description,
     image: imageUrls,
     category: p.category,
-    brand: { "@type": "Brand", name: STORE.name },
-    seller: { "@id": new URL("/#store", site).href },
+    url: new URL(`/products/${p.slug}`, site).href,
   },
   breadcrumbSchema(site, [
     { name: "Home", path: "/" },
@@ -40,7 +39,7 @@ const schema = [
 ];
 ---
 
-<Base title={`${p.name} in Vapi`} description={`${p.name} — ${p.short} Buy from ${STORE.legalName}, Vapi. Ask today's price on WhatsApp.`} image={productImage(p.images[0])} schema={schema}>
+<Base title={`${p.name} in Vapi`} description={`${p.name} — ${p.short} Buy from ${STORE.legalName}, Vapi. Ask today's price on WhatsApp.`} image={productImage(p.images[0])} schema={schema} product={p.name}>
   <section class="section product-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
